@@ -1,4 +1,10 @@
-const apiKey = "AIzaSyCtf6d0ifVWvuxgmNvurZ6OWYrQvutR8NM";
+const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+
+if (!apiKey) {
+  console.error("HATA: GOOGLE_GENERATIVE_AI_API_KEY ortam değişkeni tanımlı değil.");
+  console.error("Kullanım: GOOGLE_GENERATIVE_AI_API_KEY=senin-anahtarin node test-api.mjs");
+  process.exit(1);
+}
 
 async function listMyModels() {
   console.log("Google'a 'Bana hangi modelleri veriyorsun?' diye soruluyor...");
